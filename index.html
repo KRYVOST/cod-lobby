@@ -153,7 +153,7 @@
   }
   .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
   .close-x { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
-  .field { margin-bottom: 16px; }
+  .field { margin-bottom: 15px; }
   .field label { display: block; font-size: .9rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
   .field input {
     width: 100%; padding: 12px 14px; border-radius: 10px;
@@ -185,8 +185,8 @@
     <a href="#discord">Discord</a>
   </nav>
   <div class="auth-group" id="guestBtns">
-    <button type="button" class="auth-btn" onclick="document.getElementById('loginModal').style.display='flex'">Войти</button>
-    <button type="button" class="auth-btn solid" onclick="document.getElementById('regModal').style.display='flex'">Регистрация</button>
+    <button type="button" class="auth-btn" onclick="openLogin()">Войти</button>
+    <button type="button" class="auth-btn solid" onclick="openReg()">Регистрация</button>
   </div>
   <div class="auth-group" id="userBox" style="display:none;">
     <button type="button" class="auth-btn" id="profileBtn" onclick="doLogout()"></button>
@@ -251,7 +251,6 @@
 
 <footer>CoD Лобби — Создано KRYVOST — Свои люди. Свои катки.</footer>
 
-<!-- Отдельное окно: Регистрация -->
 <div class="modal" id="regModal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-card">
     <div class="modal-top">
@@ -264,3 +263,5 @@
         <label for="regNick">Ваш ник</label>
         <input type="text" id="regNick" required minlength="2" maxlength="20" placeholder="Введите ваш ник">
       </div>
+      <div class="field">
+        <label for="regPass1">Пароль</label>
