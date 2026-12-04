@@ -102,12 +102,15 @@
   .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: .95rem; }
 
-  .creator-box { display: flex; align-items: center; gap: 22px; }
-  .creator-badge {
-    width: 64px; height: 64px; border-radius: 14px;
-    background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; font-weight: 800; color: var(--accent); flex-shrink: 0;
+  .creator-box { display: flex; align-items: center; gap: 26px; }
+  .creator-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    background: #0b0f19;
   }
 
   .ds-box {
@@ -135,10 +138,9 @@
 
   .modal {
     display: none; position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.8); z-index: 100;
+    background: rgba(0, 0, 0, 0.82); z-index: 999;
     align-items: center; justify-content: center; padding: 16px;
   }
-  .modal.open { display: flex; }
   .modal-card {
     background: #131a2a; border: 1px solid var(--accent);
     border-radius: 18px; width: 100%; max-width: 400px; padding: 26px;
@@ -181,12 +183,11 @@
   <nav>
     <a href="#about">О нас</a>
     <a href="#creator">О создателе</a>
-    <a href="#bio">История</a>
     <a href="#discord">Discord</a>
   </nav>
   <div>
-    <button type="button" class="auth-btn" id="openAuthBtn">Войти / Регистрация</button>
-    <button type="button" class="auth-btn" id="profileBtn" style="display:none;"></button>
+    <button type="button" class="auth-btn" id="openAuthBtn" onclick="document.getElementById('authModal').style.display='flex'">Войти / Регистрация</button>
+    <button type="button" class="auth-btn" id="profileBtn" style="display:none;" onclick="doLogout()"></button>
   </div>
 </header>
 
@@ -221,36 +222,10 @@
 <section id="creator" class="sec">
   <h2>Об создателе сайта и Discord-сервера</h2>
   <div class="card creator-box">
-    <div class="creator-badge">KR</div>
+    <img src="avatar.jpg" alt="KRYVOST" class="creator-photo">
     <div>
       <span class="tag">KRYVOST — Основатель сообщества</span>
       <p style="color:#fff; font-size:1.05rem;">Привет, я KRYVOST, мне 14 лет и я очень большой фанат игр компании Activision и почти всех игр Call of Duty. Я создал этот сайт, чтобы другие люди, как я, смогли найти для себя место.</p>
-    </div>
-  </div>
-</section>
-
-<section id="bio" class="sec">
-  <h2>Почему я полюбил Call of Duty</h2>
-  <div class="grid">
-    <div class="card">
-      <span class="tag">Вопрос I</span>
-      <h3>С какой части всё началось?</h3>
-      <p>С классической кампании Modern Warfare. Зацепила атмосфера, постановка сцен и ощущение настоящего боевика.</p>
-    </div>
-    <div class="card">
-      <span class="tag">Вопрос II</span>
-      <h3>Что больше всего нравится?</h3>
-      <p>Динамика и стрельба. Можно зайти на полчаса, разгрузить голову и получить море эмоций.</p>
-    </div>
-    <div class="card">
-      <span class="tag">Вопрос III</span>
-      <h3>Любимый режим?</h3>
-      <p>Вечерние катки в Warzone и сетевой режим в компании. Когда в отряде свои люди, любая катка в радость.</p>
-    </div>
-    <div class="card">
-      <span class="tag">Вопрос IV</span>
-      <h3>Зачем создал CoD Лобби?</h3>
-      <p>Надоело слушать крики токсичных рандомов. Захотелось собрать уютный угол для спокойного общения и игр.</p>
     </div>
   </div>
 </section>
@@ -266,3 +241,25 @@
     <div class="inv">
       <h3>Сервер CoD Лобби</h3>
       <p style="color:var(--muted); font-size:.9rem; margin-top:4px;">Прямая ссылка-приглашение</p>
+      <div class="inv-code">https://discord.gg</div>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;">Вступить на сервер</a>
+    </div>
+  </div>
+</section>
+
+<footer>CoD Лобби — Создано KRYVOST — Свои люди. Свои катки.</footer>
+
+<div class="modal" id="authModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 id="modalTitle">Регистрация</h3>
+      <button type="button" class="close-x" onclick="document.getElementById('authModal').style.display='none'">&times;</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabReg" onclick="setAuthMode('reg')">Регистрация</button>
+      <button type="button" class="tab" id="tabLogin" onclick="setAuthMode('login')">Вход</button>
+    </div>
+    <div class="msg-err" id="errBox"></div>
+    <form onsubmit="handleAuth(event)">
+      <div class="field">
+        <label for="nickInput">Придумай никнейм</label>
