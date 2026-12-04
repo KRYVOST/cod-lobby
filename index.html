@@ -41,6 +41,7 @@
   nav { display: flex; gap: 20px; }
   nav a { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 600; transition: .2s; }
   nav a:hover { color: var(--accent); }
+  .auth-group { display: flex; gap: 10px; align-items: center; }
   .auth-btn {
     background: rgba(56, 189, 248, 0.15);
     border: 1px solid var(--accent);
@@ -53,6 +54,11 @@
     transition: .2s;
   }
   .auth-btn:hover { background: var(--accent); color: #0b0f19; }
+  .auth-btn.solid {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+  }
+  .auth-btn.solid:hover { opacity: 0.9; color: #fff; }
 
   .hero { padding: 80px 6% 60px; text-align: center; max-width: 820px; margin: 0 auto; }
   .badge {
@@ -138,26 +144,19 @@
 
   .modal {
     display: none; position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.82); z-index: 999;
+    background: rgba(0, 0, 0, 0.85); z-index: 9999;
     align-items: center; justify-content: center; padding: 16px;
   }
   .modal-card {
     background: #131a2a; border: 1px solid var(--accent);
     border-radius: 18px; width: 100%; max-width: 400px; padding: 26px;
   }
-  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
   .close-x { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-  .tab {
-    flex: 1; padding: 9px; border-radius: 10px;
-    border: 1px solid var(--border); background: #0b0f19;
-    color: var(--muted); font-weight: 700; cursor: pointer;
-  }
-  .tab.active { border-color: var(--accent); color: #fff; background: rgba(56, 189, 248, 0.15); }
-  .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: .86rem; color: var(--muted); margin-bottom: 5px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: .9rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
   .field input {
-    width: 100%; padding: 11px 14px; border-radius: 10px;
+    width: 100%; padding: 12px 14px; border-radius: 10px;
     border: 1px solid var(--border); background: #0b0f19;
     color: #fff; font-size: .95rem; outline: none;
   }
@@ -185,9 +184,12 @@
     <a href="#creator">О создателе</a>
     <a href="#discord">Discord</a>
   </nav>
-  <div>
-    <button type="button" class="auth-btn" id="openAuthBtn" onclick="document.getElementById('authModal').style.display='flex'">Войти / Регистрация</button>
-    <button type="button" class="auth-btn" id="profileBtn" style="display:none;" onclick="doLogout()"></button>
+  <div class="auth-group" id="guestBtns">
+    <button type="button" class="auth-btn" onclick="document.getElementById('loginModal').style.display='flex'">Войти</button>
+    <button type="button" class="auth-btn solid" onclick="document.getElementById('regModal').style.display='flex'">Регистрация</button>
+  </div>
+  <div class="auth-group" id="userBox" style="display:none;">
+    <button type="button" class="auth-btn" id="profileBtn" onclick="doLogout()"></button>
   </div>
 </header>
 
@@ -249,17 +251,16 @@
 
 <footer>CoD Лобби — Создано KRYVOST — Свои люди. Свои катки.</footer>
 
-<div class="modal" id="authModal" onclick="if(event.target===this)this.style.display='none'">
+<!-- Отдельное окно: Регистрация -->
+<div class="modal" id="regModal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-card">
     <div class="modal-top">
-      <h3 id="modalTitle">Регистрация</h3>
-      <button type="button" class="close-x" onclick="document.getElementById('authModal').style.display='none'">&times;</button>
+      <h3>Регистрация</h3>
+      <button type="button" class="close-x" onclick="document.getElementById('regModal').style.display='none'">&times;</button>
     </div>
-    <div class="tabs">
-      <button type="button" class="tab active" id="tabReg" onclick="setAuthMode('reg')">Регистрация</button>
-      <button type="button" class="tab" id="tabLogin" onclick="setAuthMode('login')">Вход</button>
-    </div>
-    <div class="msg-err" id="errBox"></div>
-    <form onsubmit="handleAuth(event)">
+    <div class="msg-err" id="regErr"></div>
+    <form onsubmit="submitReg(event)">
       <div class="field">
-        <label for="nickInput">Придумай никнейм</label>
+        <label for="regNick">Ваш ник</label>
+        <input type="text" id="regNick" required minlength="2" maxlength="20" placeholder="Введите ваш ник">
+      </div>
