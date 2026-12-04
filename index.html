@@ -43,6 +43,8 @@
   nav a:hover { color: var(--accent); }
   .auth-group { display: flex; gap: 10px; align-items: center; }
   .auth-btn {
+    display: inline-block;
+    text-decoration: none;
     background: rgba(56, 189, 248, 0.15);
     border: 1px solid var(--accent);
     color: #fff;
@@ -142,17 +144,30 @@
     margin: 14px 0 18px; user-select: all;
   }
 
+  /* Окна работают на чистом CSS через :target — откроются даже без JS */
   .modal {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.85); z-index: 9999;
-    align-items: center; justify-content: center; padding: 16px;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal:target {
+    display: flex;
   }
   .modal-card {
-    background: #131a2a; border: 1px solid var(--accent);
-    border-radius: 18px; width: 100%; max-width: 400px; padding: 26px;
+    background: #131a2a;
+    border: 1px solid var(--accent);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 400px;
+    padding: 26px;
   }
   .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .close-x { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .close-x { text-decoration: none; color: var(--muted); font-size: 1.6rem; line-height: 1; }
   .field { margin-bottom: 15px; }
   .field label { display: block; font-size: .9rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
   .field input {
@@ -177,16 +192,16 @@
 </head>
 <body>
 
-<header>
-  <a href="#" class="logo">CoD Лобби</a>
+<header id="top">
+  <a href="#top" class="logo">CoD Лобби</a>
   <nav>
     <a href="#about">О нас</a>
     <a href="#creator">О создателе</a>
     <a href="#discord">Discord</a>
   </nav>
   <div class="auth-group" id="guestBtns">
-    <button type="button" class="auth-btn" onclick="openLogin()">Войти</button>
-    <button type="button" class="auth-btn solid" onclick="openReg()">Регистрация</button>
+    <a href="#loginModal" class="auth-btn">Войти</a>
+    <a href="#regModal" class="auth-btn solid">Регистрация</a>
   </div>
   <div class="auth-group" id="userBox" style="display:none;">
     <button type="button" class="auth-btn" id="profileBtn" onclick="doLogout()"></button>
@@ -251,11 +266,11 @@
 
 <footer>CoD Лобби — Создано KRYVOST — Свои люди. Свои катки.</footer>
 
-<div class="modal" id="regModal" onclick="if(event.target===this)this.style.display='none'">
+<div class="modal" id="regModal">
   <div class="modal-card">
     <div class="modal-top">
       <h3>Регистрация</h3>
-      <button type="button" class="close-x" onclick="document.getElementById('regModal').style.display='none'">&times;</button>
+      <a href="#top" class="close-x">&times;</a>
     </div>
     <div class="msg-err" id="regErr"></div>
     <form onsubmit="submitReg(event)">
